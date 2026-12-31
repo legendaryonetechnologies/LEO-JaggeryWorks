@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --surface-bg: #fbf8f1;
+    --surface-card: #ffffff;
+    --surface-subtle: #f5efe2;
+    --surface-border: #e5d8be;
+    --text-primary: #261712;
+    --text-secondary: #6b4e3d;
+    --accent-primary: #b45309;
+    --accent-hover: #92400e;
+  }
+
+  .dark {
+    --surface-bg: #17100c;
+    --surface-card: #221712;
+    --surface-subtle: #2b1d17;
+    --surface-border: #3d2a20;
+    --text-primary: #f5efe2;
+    --text-secondary: #cbb59d;
+    --accent-primary: #d97706;
+    --accent-hover: #f59e0b;
+  }
+
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: var(--surface-bg);
+    color: var(--text-primary);
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-[#e5d8be] bg-white shadow-sm dark:border-[#3d2a20] dark:bg-[#221712];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-amber-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-800 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-amber-600 dark:hover:bg-amber-500 dark:focus:ring-offset-[#17100c];
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#dfd2b8] bg-[#fbf8f1] px-3.5 py-2 text-sm font-medium text-[#3e2723] transition-colors hover:bg-[#f1e7d3] focus:outline-none focus:ring-2 focus:ring-amber-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#4b3529] dark:bg-[#2b1d17] dark:text-[#f5efe2] dark:hover:bg-[#38261e] dark:focus:ring-offset-[#17100c];
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-red-700 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-red-800 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input-field {
+    @apply w-full rounded-lg border border-[#dfd2b8] bg-white px-3 py-2 text-sm text-[#261712] placeholder-[#9c816d] transition-colors focus:border-amber-600 focus:outline-none focus:ring-1 focus:ring-amber-600 dark:border-[#4b3529] dark:bg-[#1a110d] dark:text-[#f5efe2] dark:placeholder-[#8d7460];
+  }
+  .label-text {
+    @apply mb-1 block text-xs font-semibold uppercase tracking-wide text-[#6b4e3d] dark:text-[#cbb59d];
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4c3a3;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #4b3529;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+}

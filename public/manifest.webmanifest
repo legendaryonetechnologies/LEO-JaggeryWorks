@@ -1,0 +1,21 @@
+{
+  "name": "LEO JaggeryWorks",
+  "short_name": "JaggeryWorks",
+  "description": "Sugarcane procurement, batch output records, packaging and wholesale orders demo by Legendary One.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf8f1",
+  "theme_color": "#3e2723",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
